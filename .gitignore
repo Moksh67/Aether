@@ -1,13 +1,29 @@
+
+# Dependencies
 node_modules/
+
+# Build output
 dist/
 release/
 out/
+
+# Environment and secrets
 .env
 .env.*
 !.env.example
-*.log
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local databases
 *.db
 *.sqlite
 *.sqlite3
+
+# Logs
+*.log
+
+# OS files
 .DS_Store
 Thumbs.db
