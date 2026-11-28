@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    overflow: hidden;
+    font-family:
+      'Segoe UI Variable Text',
+      'Segoe UI',
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
+    color: #eef2ff;
+    user-select: none;
+  }
+}
+
+@keyframes orbPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes orbRingSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbFloatBreathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(0.985);
+  }
+  50% {
+    transform: translateY(-1.6px) scale(1.025);
+  }
+}
+
+@keyframes orbListeningGlow {
+  0%,
+  100% {
+    opacity: 0.58;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes orbThinkingGlow {
+  0%,
+  100% {
+    opacity: 0.56;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes orbSpeakingGlow {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.96);
+  }
+  35%,
+  65% {
+    opacity: 0.92;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes voiceRecordingPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes messageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dotBounce {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2.5px);
+  }
+}
+
+.orb-ambient-pulse {
+  animation: orbPulse 3.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.orb-ring-spin {
+  animation: orbRingSpin 11s linear infinite;
+  will-change: transform;
+}
+
+.orb-ring-spin-fast {
+  animation: orbRingSpin 3.2s linear infinite;
+  will-change: transform;
+}
+
+.orb-motion-shell {
+  animation: orbFloatBreathe 4.8s ease-in-out infinite;
+}
+
+.orb-motion-paused,
+.orb-motion-paused .orb-ambient-pulse,
+.orb-motion-paused .orb-ring-spin,
+.orb-motion-paused .orb-ring-spin-fast {
+  animation-play-state: paused !important;
+}
+
+.orb-root[data-orb-state='listening'] .orb-ambient-pulse {
+  animation-name: orbListeningGlow;
+  animation-duration: 2.6s;
+}
+
+.orb-root[data-orb-state='thinking'] .orb-ambient-pulse {
+  animation-name: orbThinkingGlow;
+  animation-duration: 1.8s;
+}
+
+.orb-root[data-orb-state='speaking'] .orb-ambient-pulse {
+  animation-name: orbSpeakingGlow;
+  animation-duration: 1.25s;
+}
+
+.orb-root[data-orb-state='listening'] .orb-ring-spin {
+  animation-duration: 7s;
+}
+
+.orb-root[data-orb-state='thinking'] .orb-ring-spin,
+.orb-root[data-orb-state='speaking'] .orb-ring-spin {
+  animation-duration: 4.2s;
+}
+
+.orb-root[data-orb-state='thinking'] .orb-eye-white {
+  transform: scaleY(0.88);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.voice-recording-pulse {
+  animation: voiceRecordingPulse 900ms ease-in-out infinite;
+}
+
+.message-enter {
+  animation: messageFadeIn 190ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.drop-overlay-enter {
+  animation: overlayFadeIn 140ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.typing-dot-1 {
+  animation: dotBounce 1.05s infinite ease-in-out;
+}
+.typing-dot-2 {
+  animation: dotBounce 1.05s 0.16s infinite ease-in-out;
+}
+.typing-dot-3 {
+  animation: dotBounce 1.05s 0.32s infinite ease-in-out;
+}
+
+.panel-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.panel-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.panel-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+}
+
+.panel-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-ambient-pulse,
+  .orb-ring-spin,
+  .orb-ring-spin-fast,
+  .orb-motion-shell,
+  .orb-root .orb-ambient-pulse,
+  .voice-recording-pulse,
+  .message-enter,
+  .drop-overlay-enter,
+  .typing-dot-1,
+  .typing-dot-2,
+  .typing-dot-3 {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
